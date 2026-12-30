@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Der Name wird Teil der Adresse: https://knopf-des-grauens.<dein-konto>.workers.dev
+  "name": "knopf-des-grauens",
+  "compatibility_date": "2026-12-01",
+  // Reine Webseite: kein Server-Code, nur die Dateien aus /public.
+  "assets": { "directory": "./public" }
+}

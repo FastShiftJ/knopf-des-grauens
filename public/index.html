@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Knopf des Grauens</title>
+<meta name="claude:search" content="Ein deutschsprachiges Troll-Spiel mit 40 kurzen Leveln: Der Spieler soll nur auf „Weiter“ drücken, aber der freche Knopf läuft weg, lügt, stellt sich tot oder tauscht den Platz. Knallbunte Cartoon-Optik mit Bosskämpfen, Sternen und Tipps. Ähnlich wie Level Devil, nur mit Knöpfen.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Drück einfach auf „Weiter“. Der Knopf hat etwas dagegen. 40 Level, 4 Bosse, 1 sehr frecher Knopf.">
+<meta name="theme-color" content="#FFC21A">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/grandstander.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/spiel.css">
+</head>
+<body data-welt="1">
+<div class="ringe" aria-hidden="true"></div>
+
+<section id="titel" class="screen">
+  <h1><span>Knopf</span> <small>des</small> <span>Grauens</span></h1>
+  <div id="titel-knopf"></div>
+  <p id="titel-spruch">Du musst nur auf „Weiter“ drücken. Viel Glück.</p>
+  <div class="reihe">
+    <button class="taste hell" id="t-auswahl">Levelauswahl</button>
+    <button class="ic b-ton" aria-label="Ton aus- oder einschalten"></button>
+  </div>
+</section>
+
+<section id="auswahl" class="screen" hidden>
+  <header class="kopf">
+    <button class="ic" id="a-zurueck" aria-label="Zum Titelbild"></button>
+    <h2>Levelauswahl</h2>
+    <b id="a-sterne" class="pille"></b>
+    <button class="ic b-ton" aria-label="Ton aus- oder einschalten"></button>
+  </header>
+  <div id="a-liste"></div>
+  <p class="loeschen"><button class="taste klein hell" id="a-reset">Fortschritt löschen</button></p>
+</section>
+
+<section id="spiel" class="screen" hidden>
+  <header class="hud">
+    <button class="ic" id="b-menu" aria-label="Zur Levelauswahl"></button>
+    <div class="hud-t"><b id="h-nr"></b><span id="h-name"></span></div>
+    <div class="uhr" id="uhr"><span class="uhr-a"><i></i><i></i></span>
+      <span title="Fehlklicks"><svg viewBox="0 0 20 20" aria-label="Fehlklicks"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><b id="h-m">0</b></span>
+      <span title="Zeit"><svg viewBox="0 0 20 20" aria-label="Zeit"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10 6v4.5l3 1.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b id="h-z">0,0</b></span></div>
+    <button class="ic" id="b-neu" aria-label="Level neu starten"></button>
+    <button class="ic b-ton" aria-label="Ton aus- oder einschalten"></button>
+  </header>
+  <div id="feld"><div id="stage"></div></div>
+  <footer class="komm" id="komm"><div id="k-kopf"></div><p id="k-text" aria-live="polite"></p></footer>
+  <div id="ergebnis" class="decke" hidden></div>
+</section>
+
+<section id="ende" class="screen" hidden></section>
+<canvas id="konfetti" aria-hidden="true"></canvas>
+<noscript><p style="padding:24px">Der Knopf braucht JavaScript, um gemein zu sein.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

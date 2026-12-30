@@ -1,0 +1,15 @@
+{
+  "name": "knopf-des-grauens",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node tests/regeln.test.mjs && node tests/spiel.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0",
+    "wrangler": "4.177.0"
+  }
+}
